@@ -1,0 +1,492 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111214">
+  <meta name="description" content="SCUM KVINTIK — игровой survival-проект. Выживай, исследуй мир и стань частью нашего сообщества.">
+  <title>SCUM KVINTIK — Survival Project</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #101113;
+      color: #eeeeee;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(15, 16, 18, 0.96);
+      border-bottom: 1px solid #292a2d;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: #f05a32;
+    }
+
+    .logo span {
+      display: block;
+      font-size: 9px;
+      letter-spacing: 4px;
+      color: #aaaaaa;
+      text-align: center;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: #cccccc;
+    }
+
+    nav a:hover {
+      color: #f05a32;
+    }
+
+    .hero {
+      min-height: 590px;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(10,11,12,.96), rgba(10,11,12,.65), rgba(10,11,12,.3)),
+        url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2000&q=85")
+        center/cover no-repeat;
+      border-bottom: 3px solid #e6532d;
+    }
+
+    .hero-content {
+      max-width: 720px;
+      padding: 85px 0;
+    }
+
+    .eyebrow {
+      color: #f05a32;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 4px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 7vw, 82px);
+      line-height: 1.02;
+      font-weight: 900;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+    }
+
+    h1 span {
+      color: #f05a32;
+    }
+
+    .hero p {
+      max-width: 570px;
+      color: #cccccc;
+      font-size: 17px;
+      margin-bottom: 32px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 14px 27px;
+      background: #e6532d;
+      color: white;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      border: 1px solid #e6532d;
+      transition: .2s;
+    }
+
+    .button:hover {
+      background: #bd3d20;
+      transform: translateY(-2px);
+    }
+
+    .button-outline {
+      background: transparent;
+      border-color: #777;
+      margin-left: 10px;
+    }
+
+    .button-outline:hover {
+      background: #292a2d;
+    }
+
+    section {
+      padding: 85px 0;
+    }
+
+    .section-title {
+      font-size: 34px;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .section-title span {
+      color: #f05a32;
+    }
+
+    .section-description {
+      color: #999999;
+      margin-bottom: 35px;
+      max-width: 650px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: #191a1d;
+      border: 1px solid #303135;
+      padding: 27px;
+      transition: .2s;
+    }
+
+    .card:hover {
+      border-color: #e6532d;
+      transform: translateY(-4px);
+    }
+
+    .card-icon {
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #999999;
+      font-size: 14px;
+    }
+
+    .server {
+      background: #17181a;
+      border-top: 1px solid #292a2d;
+      border-bottom: 1px solid #292a2d;
+    }
+
+    .server-panel {
+      background: #202124;
+      border-left: 4px solid #e6532d;
+      padding: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .server-panel h3 {
+      font-size: 23px;
+      margin-bottom: 8px;
+    }
+
+    .server-panel p {
+      color: #aaaaaa;
+      font-size: 14px;
+    }
+
+    .status {
+      color: #f0ad42;
+      font-size: 13px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .news-card {
+      background: #191a1d;
+      border: 1px solid #303135;
+      padding: 25px;
+    }
+
+    .news-date {
+      color: #f05a32;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .news-card h3 {
+      margin-bottom: 10px;
+    }
+
+    .news-card p {
+      color: #999999;
+      font-size: 14px;
+    }
+
+    .launcher {
+      text-align: center;
+      background:
+        linear-gradient(rgba(12,13,14,.91), rgba(12,13,14,.96)),
+        url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=80")
+        center/cover;
+    }
+
+    .launcher h2 {
+      font-size: 38px;
+      margin-bottom: 15px;
+    }
+
+    .launcher p {
+      color: #aaaaaa;
+      margin-bottom: 25px;
+    }
+
+    .coming-soon {
+      display: inline-block;
+      border: 1px solid #e6532d;
+      color: #f05a32;
+      padding: 12px 25px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    footer {
+      background: #0b0c0d;
+      border-top: 1px solid #292a2d;
+      padding: 30px 0;
+      text-align: center;
+      color: #777777;
+      font-size: 12px;
+    }
+
+    footer strong {
+      color: #f05a32;
+    }
+
+    @media (max-width: 760px) {
+      .nav {
+        padding: 15px 0;
+        flex-direction: column;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .hero {
+        min-height: 520px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .button-outline {
+        margin: 12px 0 0;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">
+      KVINTIK
+      <span>SCUM SURVIVAL PROJECT</span>
+    </a>
+
+    <nav>
+      <a href="#home">Главная</a>
+      <a href="#about">О проекте</a>
+      <a href="#server">Сервер</a>
+      <a href="#news">Новости</a>
+      <a href="#mods">Модификации</a>
+      <a href="#launcher">Лаунчер</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div class="eyebrow">SURVIVE • EXPLORE • CONQUER</div>
+
+        <h1>
+          SCUM<br>
+          <span>KVINTIK</span>
+        </h1>
+
+        <p>
+          Добро пожаловать в мир выживания.
+          Исследуй опасные территории, добывай ресурсы,
+          сражайся и создавай собственную историю.
+        </p>
+
+        <a href="#server" class="button">НАШ СЕРВЕР</a>
+        <a href="#about" class="button button-outline">О ПРОЕКТЕ</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">МИР <span>KVINTIK</span></h2>
+      <p class="section-description">
+        Это игровой проект SCUM, созданный для тех,
+        кто ценит атмосферу выживания, приключения
+        и взаимодействие с другими игроками.
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">☠️</div>
+          <h3>Выживание</h3>
+          <p>Исследуй мир, добывай ресурсы и борись за жизнь.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">⚙️</div>
+          <h3>Модификации</h3>
+          <p>Дополнительные возможности и уникальный игровой опыт.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🔥</div>
+          <h3>Сообщество</h3>
+          <p>Объединяйся с другими игроками и создавай свою историю.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="server" id="server">
+    <div class="container">
+      <h2 class="section-title">НАШ <span>СЕРВЕР</span></h2>
+      <p class="section-description">
+        Вся необходимая информация для подключения
+        будет опубликована здесь.
+      </p>
+
+      <div class="server-panel">
+        <div>
+          <h3>SCUM KVINTIK</h3>
+          <p>Адрес сервера: будет опубликован позже</p>
+          <p>Игровой порт: будет опубликован позже</p>
+          <div class="status">● ИНФОРМАЦИЯ ОБНОВЛЯЕТСЯ</div>
+        </div>
+        <a href="#launcher" class="button">ПОДРОБНЕЕ</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="container">
+      <h2 class="section-title">ПОСЛЕДНИЕ <span>НОВОСТИ</span></h2>
+      <p class="section-description">
+        Следи за развитием проекта SCUM KVINTIK.
+      </p>
+
+      <div class="cards">
+        <article class="news-card">
+          <div class="news-date">НОВОСТИ ПРОЕКТА</div>
+          <h3>Развитие KVINTIK</h3>
+          <p>Мы готовим новые возможности для нашего игрового сообщества.</p>
+        </article>
+
+        <article class="news-card">
+          <div class="news-date">СЕРВЕР</div>
+          <h3>Настройка сервера</h3>
+          <p>Продолжается работа над игровым сервером и его настройками.</p>
+        </article>
+
+        <article class="news-card">
+          <div class="news-date">РАЗРАБОТКА</div>
+          <h3>Новые возможности</h3>
+          <p>Впереди новые функции, модификации и обновления проекта.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="mods">
+    <div class="container">
+      <h2 class="section-title">НАШИ <span>МОДИФИКАЦИИ</span></h2>
+      <p class="section-description">
+        Здесь появится список используемых модификаций,
+        инструкции по установке и необходимые файлы.
+      </p>
+      <div class="card">
+        <h3>Раздел модификаций готовится</h3>
+        <p>Информация будет добавлена после завершения настройки модов.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="launcher" id="launcher">
+    <div class="container">
+      <h2>KVINTIK <span style="color:#f05a32">LAUNCHER</span></h2>
+      <p>
+        Собственный лаунчер проекта для удобного подключения,
+        обновления и установки необходимых файлов.
+      </p>
+      <div class="coming-soon">СКОРО</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <strong>SCUM KVINTIK</strong><br>
+    SURVIVE • EXPLORE • CONQUER<br><br>
+    © 2026 KVINTIK. Все права защищены.
+  </div>
+</footer>
+
+</body>
+</html>
