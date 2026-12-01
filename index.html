@@ -5,7 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#111214">
-  <meta name="description" content="SCUM KVINTIK — игровой survival-проект. Выживай, исследуй мир и стань частью нашего сообщества.">
+  <meta name="description" content="SCUM KVINTIK — игровой survival-проект. Узнай о сервере, проекте и внутренней валюте KvK.">
+  <link rel="icon" type="image/webp" href="kvk-icon.webp">
   <title>SCUM KVINTIK — Survival Project</title>
 
   <style>
@@ -210,14 +211,14 @@
     }
 
     .server-panel {
-      background: #202124;
+      background: linear-gradient(135deg, #202124, #17181a);
+      border: 1px solid #343539;
       border-left: 4px solid #e6532d;
       padding: 30px;
-      display: flex;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr);
+      gap: 28px;
       align-items: center;
-      gap: 25px;
-      flex-wrap: wrap;
     }
 
     .server-panel h3 {
@@ -228,6 +229,50 @@
     .server-panel p {
       color: #aaaaaa;
       font-size: 14px;
+      margin: 5px 0;
+    }
+
+    .server-monitor {
+      background: #131416;
+      border: 1px solid #343539;
+      padding: 22px;
+    }
+
+    .monitor-label {
+      color: #999;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .monitor-value {
+      color: #f0ad42;
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .monitor-note {
+      color: #888;
+      font-size: 12px;
+      line-height: 1.5;
+      margin-bottom: 17px;
+    }
+
+    .server-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .server-meta span {
+      background: #292a2d;
+      border: 1px solid #3a3b3f;
+      color: #ddd;
+      padding: 7px 11px;
+      font-size: 12px;
     }
 
     .status {
@@ -235,6 +280,10 @@
       font-size: 13px;
       font-weight: bold;
       margin-top: 10px;
+    }
+
+    @media (max-width: 760px) {
+      .server-panel { grid-template-columns: 1fr; padding: 22px; }
     }
 
     .news-card {
@@ -257,6 +306,63 @@
     .news-card p {
       color: #999999;
       font-size: 14px;
+    }
+
+
+    .currency {
+      background: #141416;
+      border-top: 1px solid #292a2d;
+      border-bottom: 1px solid #292a2d;
+    }
+
+    .currency-panel {
+      display: grid;
+      grid-template-columns: minmax(180px, 280px) 1fr;
+      align-items: center;
+      gap: 42px;
+      background: linear-gradient(135deg, #211b12, #191a1d 65%);
+      border: 1px solid #76501d;
+      padding: 32px;
+    }
+
+    .currency-coin {
+      width: 100%;
+      max-width: 250px;
+      display: block;
+      margin: auto;
+      filter: drop-shadow(0 8px 22px rgba(238, 165, 35, .22));
+    }
+
+    .currency-copy h3 {
+      font-size: 25px;
+      margin-bottom: 12px;
+      color: #f3c66a;
+    }
+
+    .currency-copy p {
+      color: #c4c0b8;
+      margin-bottom: 18px;
+    }
+
+    .currency-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      list-style: none;
+    }
+
+    .currency-list li {
+      background: rgba(255,255,255,.045);
+      border: 1px solid #39332a;
+      padding: 12px 15px;
+      color: #eeeeee;
+    }
+
+    .currency-list li::before {
+      content: "◆";
+      color: #e9ad43;
+      margin-right: 10px;
+      font-size: 11px;
     }
 
     .launcher {
@@ -318,6 +424,20 @@
         grid-template-columns: 1fr;
       }
 
+      .currency-panel {
+        grid-template-columns: 1fr;
+        padding: 24px;
+        gap: 22px;
+      }
+
+      .currency-coin {
+        max-width: 190px;
+      }
+
+      .currency-list {
+        grid-template-columns: 1fr;
+      }
+
       .button-outline {
         margin: 12px 0 0;
       }
@@ -343,6 +463,7 @@
       <a href="#about">О проекте</a>
       <a href="#server">Сервер</a>
       <a href="#news">Новости</a>
+      <a href="#kvk">Внутренняя валюта KvK</a>
       <a href="#mods">Модификации</a>
       <a href="#launcher">Лаунчер</a>
     </nav>
@@ -408,18 +529,30 @@
     <div class="container">
       <h2 class="section-title">НАШ <span>СЕРВЕР</span></h2>
       <p class="section-description">
-        Вся необходимая информация для подключения
-        будет опубликована здесь.
+        Следи за состоянием сервера и количеством игроков. Подключение к игровому миру доступно только через лаунчер KVINTIK.
       </p>
 
       <div class="server-panel">
-        <div>
-          <h3>SCUM KVINTIK</h3>
-          <p>Адрес сервера: будет опубликован позже</p>
-          <p>Игровой порт: будет опубликован позже</p>
-          <div class="status">● ИНФОРМАЦИЯ ОБНОВЛЯЕТСЯ</div>
+        <div class="server-info">
+          <h3>KVINTIK[PVP-PVE]RU38[Mod launcher]</h3>
+          <p>Игровой адрес: <strong>91.199.149.139:7007</strong></p>
+          <div class="server-meta">
+            <span>SCUM</span>
+            <span>32 игровых слота</span>
+            <span>Подключение через лаунчер</span>
+          </div>
         </div>
-        <a href="#launcher" class="button">ПОДРОБНЕЕ</a>
+
+        <div class="server-monitor">
+          <div class="monitor-label">МОНИТОРИНГ СЕРВЕРА</div>
+          <div class="monitor-value">Проверить онлайн</div>
+          <p class="monitor-note">
+            Актуальный статус и число игроков смотри в мониторинге SCUM. Данные внешнего сервиса могут обновляться с задержкой.
+          </p>
+          <a class="button" href="https://gamemonitoring.net/scum/servers/new/language/russian" target="_blank" rel="noopener noreferrer">
+            ОТКРЫТЬ МОНИТОРИНГ
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -449,6 +582,32 @@
           <h3>Новые возможности</h3>
           <p>Впереди новые функции, модификации и обновления проекта.</p>
         </article>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="currency" id="kvk">
+    <div class="container">
+      <h2 class="section-title">ВНУТРЕННЯЯ ИГРОВАЯ ВАЛЮТА <span>KvK</span></h2>
+      <p class="section-description">
+        KvK — внутренняя игровая валюта проекта SCUM KVINTIK,
+        которая используется на внутреннем рынке для приобретения игровых товаров.
+      </p>
+
+      <div class="currency-panel">
+        <img class="currency-coin" src="kvk-icon.webp" alt="Золотая монета KvK">
+        <div class="currency-copy">
+          <h3>Рынок KvK</h3>
+          <p>Используй KvK, чтобы приобретать полезные вещи и обустраивать свою игровую жизнь на сервере.</p>
+          <ul class="currency-list">
+            <li>Техника и транспорт</li>
+            <li>Предметы</li>
+            <li>Оружие</li>
+            <li>Экипировка</li>
+            <li>Элементы интерьера</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -487,6 +646,7 @@
     © 2026 KVINTIK. Все права защищены.
   </div>
 </footer>
+
 
 </body>
 </html>
